@@ -1,22 +1,17 @@
 /* =============================================================
    styles.css  —  Luca Pignatelli Academic Portfolio
-   Apple-inspired redesign. White only. System fonts. No dark mode.
+   Apple-inspired design, Helvetica typography. White only. No dark mode.
    Last updated: December 2026
 ============================================================= */
 
-/* ── APPLE FONTS ────────────────────────────────────────────── */
-@font-face { font-family:"SF Pro Display"; font-weight:400; font-style:normal; font-display:swap; src:url("fonts/web/SF-Pro-Display-Regular.woff2") format("woff2"); }
-@font-face { font-family:"SF Pro Display"; font-weight:500; font-style:normal; font-display:swap; src:url("fonts/web/SF-Pro-Display-Medium.woff2") format("woff2"); }
-@font-face { font-family:"SF Pro Display"; font-weight:600; font-style:normal; font-display:swap; src:url("fonts/web/SF-Pro-Display-Semibold.woff2") format("woff2"); }
-@font-face { font-family:"SF Pro Display"; font-weight:700; font-style:normal; font-display:swap; src:url("fonts/web/SF-Pro-Display-Bold.woff2") format("woff2"); }
-@font-face { font-family:"SF Pro Text"; font-weight:400; font-style:normal; font-display:swap; src:url("fonts/web/SF-Pro-Text-Regular.woff2") format("woff2"); }
-@font-face { font-family:"SF Pro Text"; font-weight:500; font-style:normal; font-display:swap; src:url("fonts/web/SF-Pro-Text-Medium.woff2") format("woff2"); }
-@font-face { font-family:"SF Pro Text"; font-weight:600; font-style:normal; font-display:swap; src:url("fonts/web/SF-Pro-Text-Semibold.woff2") format("woff2"); }
-@font-face { font-family:"New York"; font-weight:400; font-style:normal; font-display:swap; src:url("fonts/web/NewYorkSmall-Regular.woff2") format("woff2"); }
-@font-face { font-family:"New York"; font-weight:600; font-style:normal; font-display:swap; src:url("fonts/web/NewYorkSmall-Semibold.woff2") format("woff2"); }
-@font-face { font-family:"New York Large"; font-weight:400; font-style:normal; font-display:swap; src:url("fonts/web/NewYorkLarge-Regular.woff2") format("woff2"); }
-@font-face { font-family:"SF Mono"; font-weight:400; font-style:normal; font-display:swap; src:url("fonts/web/SF-Mono-Regular.woff2") format("woff2"); }
-@font-face { font-family:"SF Mono"; font-weight:500; font-style:normal; font-display:swap; src:url("fonts/web/SF-Mono-Medium.woff2") format("woff2"); }
+/* ── FONTS ──────────────────────────────────────────────────────
+   Helvetica is used where the device has it (Apple devices: no download).
+   Elsewhere the free Helvetica clone TeX Gyre Heros is loaded, and Latin
+   Modern Roman (the LaTeX font) is used for serif text. See fonts/README.md. */
+@font-face { font-family:"TeX Gyre Heros"; font-weight:400; font-style:normal; font-display:swap; src:local("TeX Gyre Heros"), local("TeXGyreHeros-Regular"), url("fonts/TeXGyreHeros-Regular.woff2") format("woff2"); }
+@font-face { font-family:"TeX Gyre Heros"; font-weight:700; font-style:normal; font-display:swap; src:local("TeX Gyre Heros Bold"), local("TeXGyreHeros-Bold"), url("fonts/TeXGyreHeros-Bold.woff2") format("woff2"); }
+@font-face { font-family:"Latin Modern Roman"; font-weight:400; font-style:normal; font-display:swap; src:local("Latin Modern Roman"), local("LMRoman10-Regular"), url("fonts/LMRoman10-Regular.woff2") format("woff2"); }
+@font-face { font-family:"Latin Modern Roman"; font-weight:400; font-style:italic; font-display:swap; src:local("Latin Modern Roman Italic"), local("LMRoman10-Italic"), url("fonts/LMRoman10-Italic.woff2") format("woff2"); }
 
 /* ── DESIGN TOKENS ─────────────────────────────────────────── */
 :root {
@@ -40,6 +35,9 @@
   --r:           14px;
   --r-lg:        20px;
   --r-xl:        28px;
+  --font-sans:   "Helvetica Neue", Helvetica, "TeX Gyre Heros", Arial, sans-serif;
+  --font-serif:  "Latin Modern Roman", "Computer Modern Serif", Georgia, serif;
+  --font-mono:   ui-monospace, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 
@@ -49,22 +47,23 @@ html { scroll-behavior: smooth; font-size: 17px; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
 }
 img { display: block; max-width: 100%; }
+button { font-family: inherit; }
 a { color: var(--accent); text-decoration: none; transition: color .15s; }
 a:hover { color: var(--accent-h); }
 h1,h2,h3,h4 {
-  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700; line-height: 1.12; letter-spacing: -.022em; color: var(--ink);
 }
 p + p { margin-top: .9em; }
 em { font-style: italic; }
-code { font-family: "SF Mono", "Menlo", Consolas, monospace; font-size: .88em; background: var(--bg-2); padding: .1em .35em; border-radius: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--bg-2); padding: .1em .35em; border-radius: 4px; }
 
 /* ── PHASE BACKGROUND (injected by nav.js) ──────────────────── */
 #phase-bg {
@@ -136,7 +135,7 @@ code { font-family: "SF Mono", "Menlo", Consolas, monospace; font-size: .88em; b
 .sidebar-watermark {
   margin-top: 1.4rem; text-align: center; font-size: .8rem;
   color: var(--rule); pointer-events: none; user-select: none;
-  font-family: "New York", "New York Large", "Iowan Old Style", Georgia, serif;
+  font-family: var(--font-serif);
 }
 .sidebar-watermark sub { font-size: .7em; }
 
@@ -213,7 +212,7 @@ body.homepage { display:flex; flex-direction:column; align-items:center; }
 /* Hero */
 .home-hero {
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 7rem 2rem 2rem; width: 100%; max-width: 720px; margin: 0 auto;
+  padding: 7rem 2rem 2rem; width: 100%; max-width: 860px; margin: 0 auto;
 }
 .home-photo-wrap {
   width: 160px; height: 160px; border-radius: 50%; overflow: hidden;
@@ -225,7 +224,7 @@ body.homepage { display:flex; flex-direction:column; align-items:center; }
 .home-photo-wrap:hover { box-shadow: 0 32px 80px rgba(0,0,0,.16); transform: scale(1.02); }
 .home-photo { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .home-name {
-  font-size: clamp(3.2rem, 9vw, 6rem); font-weight: 800;
+  font-size: clamp(2.2rem, 12.5vw, 6rem); font-weight: 800; white-space: nowrap;
   letter-spacing: -.038em; line-height: 1.0; margin-bottom: .5rem; color: var(--ink);
 }
 .home-title { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .28rem; }
@@ -295,9 +294,9 @@ body.homepage { display:flex; flex-direction:column; align-items:center; }
 .theorem-box {
   background: var(--accent-bg); border-left: 2px solid var(--accent);
   border-radius: 0 var(--r-sm) var(--r-sm) 0; padding: 1rem 1.2rem; margin-top: .75rem;
-  font-family: "New York","New York Large","Iowan Old Style",Georgia,serif;
+  font-family: var(--font-serif);
 }
-.theorem-label { display:block; font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; font-size:.58rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:.45rem; }
+.theorem-label { display:block; font-family:var(--font-sans); font-size:.58rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:.45rem; }
 .theorem-box p { font-size:.9rem; color:var(--ink-mid); margin:0; line-height:1.65; }
 
 /* ── PUBLICATIONS ───────────────────────────────────────────────── */
@@ -443,7 +442,6 @@ mjx-container[display="true"] { overflow-x:auto; max-width:100%; padding:.5rem 0
 @media (max-width:480px) {
   .home-cards { grid-template-columns:1fr; }
   .home-card-s2,.home-card-s3,.home-card-s4 { grid-column:span 1; }
-  .home-name { font-size:3rem; }
   .teaching-grid { grid-template-columns:1fr; }
   .page-content { padding:1.8rem 1.1rem 2.5rem; }
   .home-photo-wrap { width:130px; height:130px; }

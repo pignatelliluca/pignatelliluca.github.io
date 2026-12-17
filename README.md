@@ -1,6 +1,6 @@
 # Luca Pignatelli — Academic Portfolio
 
-Personal academic website. Built with plain HTML, CSS, and vanilla JavaScript — no frameworks, no build step. Apple-inspired design: white background, SF Pro / New York typography, bento grid homepage, phase-field scroll background.
+Personal academic website. Built with plain HTML, CSS, and vanilla JavaScript — no frameworks, no build step. Apple-inspired design: white background, Helvetica typography, bento grid homepage, phase-field scroll background.
 
 Live at: **[pignatelliluca.github.io](https://pignatelliluca.github.io)**
 
@@ -54,13 +54,9 @@ your-repo/
 │   ├── photo.webp        ← 480×480 WebP version actually shown on the site (~24KB)
 │   └── favicon.svg       ← Tab icon
 │
-├── fonts/
-│   ├── *.otf             ← Original Apple font files (not served to browser)
-│   └── web/
-│       ├── SF-Pro-Display-*.woff2    ← Subsetted, served to browser (~27KB each)
-│       ├── SF-Pro-Text-*.woff2
-│       ├── NewYork*.woff2
-│       └── SF-Mono-*.woff2
+├── fonts/                ← Free web-font subsets (~20KB each) + licence, see fonts/README.md
+│   ├── TeXGyreHeros-{Regular,Bold}.woff2   ← Helvetica clone, for devices without Helvetica
+│   └── LMRoman10-{Regular,Italic}.woff2    ← Latin Modern Roman, serif text
 │
 └── files/
     ├── cv_pignatelli.pdf
@@ -107,37 +103,15 @@ The photo appears in three places automatically: the homepage hero (160px circle
 
 ## Fonts
 
-The site uses Apple's SF Pro, New York, and SF Mono typefaces, self-hosted as subsetted woff2 files.
-
-### Font roles
-
-| Font | Weights | Used for |
+| Role | Font stack | Downloaded? |
 |---|---|---|
-| SF Pro Display | 400, 500, 600, 700 | All headings and titles |
-| SF Pro Text | 400, 500, 600 | Body text, nav, metadata, UI |
-| New York (Small) | 400, 600 | Theorem boxes, sidebar watermark |
-| New York (Large) | 400 | Large serif accents |
-| SF Mono | 400, 500 | Code snippets |
+| All text and headings | `"Helvetica Neue", Helvetica, "TeX Gyre Heros", Arial, sans-serif` | Only where the device has no Helvetica (Windows, Android, Linux) |
+| Theorem box, sidebar watermark | `"Latin Modern Roman"`, then Georgia | Yes, ~23KB (matches MathJax's LaTeX look) |
+| Code | `ui-monospace, Menlo, Consolas, monospace` | No |
 
-### Re-generating the subsetted fonts
+The stacks live in `styles.css` as `--font-sans`, `--font-serif`, `--font-mono`. Helvetica itself is commercial and is never shipped: Apple devices use their own copy, everyone else gets TeX Gyre Heros, a free clone. Both free fonts come from TeX Live and are distributed under the GUST Font License. `fonts/README.md` has the commands to regenerate the subsets.
 
-The `fonts/web/` woff2 files are subsetted to Latin + math Unicode ranges (~27KB each vs ~6MB originals). To regenerate after updating the source `.otf` files:
-
-```bash
-pip3 install fonttools brotli
-
-UNICODES="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-036F,U+0391-03C9,U+2000-22FF,U+25A0-25FF"
-
-for f in fonts/*.otf; do
-  base=$(basename "${f%.otf}")
-  pyftsubset "$f" --output-file="fonts/web/${base}.woff2" \
-    --flavor=woff2 --layout-features='*' --unicodes="$UNICODES"
-done
-```
-
-### On Apple devices
-
-Apple devices already use SF Pro and New York natively via `-apple-system` and `"New York"` in the CSS font stack — the self-hosted files are a fallback for Windows and Linux visitors.
+Available weights in the fallback font are 400 and 700 (500 renders as 400, 600 and 800 as 700).
 
 ---
 
@@ -323,13 +297,13 @@ To change the accent colour, update `--accent` and `--accent-bg` / `--accent-bgh
 
 ### Typography
 
-- **Body text:** SF Pro Text 400, 17px base
-- **Headings:** SF Pro Display 700–800, tight letter-spacing (`-.022em` to `-.038em`)
+- **Body text:** Helvetica 400, 17px base
+- **Headings:** Helvetica Bold, tight letter-spacing
 - **Large display text** (homepage name): `clamp(3.2rem, 9vw, 6rem)` weight 800
 - **Page titles:** `clamp(2.4rem, 5vw, 3.8rem)` weight 800
-- **Labels/badges:** SF Pro Text 600, `0.06em` letter-spacing, uppercase
-- **Theorem boxes:** New York (serif), weight 400
-- **Code:** SF Mono
+- **Labels/badges:** Helvetica Bold, `0.06em` letter-spacing, uppercase
+- **Theorem boxes:** Latin Modern Roman (serif), weight 400
+- **Code:** system monospace
 
 ### Cards (bento grid)
 
@@ -408,7 +382,7 @@ The sidebar watermark `Γ-lim F_ε` is plain HTML, so pages without math do not 
 | Add a new page | Copy any sub-page HTML, add to `NAV` array in `nav.js` |
 | Add LaTeX to a page | Add MathJax `<script>` tags to `<head>` |
 | Update profile photo | Replace `assets/photo.png` |
-| Regenerate web fonts | Run `pyftsubset` script (see [Fonts](#fonts) section) |
+| Regenerate web fonts | See `fonts/README.md` |
 | Adjust phase background | Edit `initPhaseBg()` in `nav.js` |
 
 ---

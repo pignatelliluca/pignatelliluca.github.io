@@ -168,7 +168,7 @@
           ' target="_blank" rel="noopener" class="social-btn">arXiv</a>' +
           '<a href="https://www.ru.nl/en/people/pignatelli-l"' +
           ' target="_blank" rel="noopener" class="social-btn">Radboud</a>' +
-          '<a href="https://scholar.google.com"' +
+          '<a href="https://scholar.google.com/citations?user=0lEyqkIAAAAJ&amp;hl=en"' +
           ' target="_blank" rel="noopener" class="social-btn">Scholar</a>' +
         '</div>' +
       '</div>' +
