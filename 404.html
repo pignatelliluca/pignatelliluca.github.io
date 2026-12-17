@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found — Luca Pignatelli</title>
+  <meta name="robots" content="noindex" />
+  <base href="/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="mobile-header" id="mobile-header"></header>
+<aside  class="sidebar"       id="sidebar"></aside>
+
+<main class="main-content">
+<div class="page-content">
+
+  <div class="page-label">404</div>
+  <h1 class="page-title">Page not found</h1>
+
+  <p style="color:var(--ink-mid);font-size:.95rem;margin-bottom:1.6rem;">
+    The page you were looking for does not exist or has moved.
+  </p>
+  <div class="pub-links">
+    <a href="index.html" class="btn btn-pdf">Home</a>
+    <a href="publications.html" class="btn btn-outline">Publications</a>
+    <a href="files.html" class="btn btn-outline">Files</a>
+  </div>
+
+</div>
+<footer class="site-footer">
+  <p>&copy; <span id="yr">2026</span> Luca Pignatelli &mdash; Radboud University Nijmegen</p>
+</footer>
+</main>
+
+<script src="nav.js"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

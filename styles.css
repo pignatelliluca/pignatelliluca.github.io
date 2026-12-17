@@ -1,7 +1,7 @@
 /* =============================================================
    styles.css  —  Luca Pignatelli Academic Portfolio
    Apple-inspired redesign. White only. System fonts. No dark mode.
-   Last updated: March 2026
+   Last updated: December 2026
 ============================================================= */
 
 /* ── APPLE FONTS ────────────────────────────────────────────── */
@@ -72,10 +72,11 @@ code { font-family: "SF Mono", "Menlo", Consolas, monospace; font-size: .88em; b
   width: 110%; height: 150%;
   z-index: -1; pointer-events: none;
   will-change: transform;
-  filter: blur(22px);
   background-size: cover;
   background-position: center;
 }
+/* Fallback when the canvas could not pre-blur the pattern (see nav.js) */
+#phase-bg.css-blur { filter: blur(22px); }
 
 /* ── SIDEBAR ────────────────────────────────────────────────── */
 .sidebar {
@@ -137,6 +138,7 @@ code { font-family: "SF Mono", "Menlo", Consolas, monospace; font-size: .88em; b
   color: var(--rule); pointer-events: none; user-select: none;
   font-family: "New York", "New York Large", "Iowan Old Style", Georgia, serif;
 }
+.sidebar-watermark sub { font-size: .7em; }
 
 /* ── MAIN CONTENT ────────────────────────────────────────────── */
 .main-content { margin-left: 240px; min-width: 0; }
@@ -280,12 +282,6 @@ body.homepage { display:flex; flex-direction:column; align-items:center; }
 }
 .card-stat-label { font-size: .58rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-lt); }
 
-.card-games .card-label,
-.card-games .card-arrow { color: #7a5ccc; }
-.card-games:hover::after {
-  background: radial-gradient(circle at var(--mx) var(--my), rgba(122,92,204,.07) 0%, transparent 55%);
-}
-
 .home-footer { width:100%; text-align:center; padding:1.2rem; font-size:.63rem; color:var(--ink-lt); border-top:1px solid var(--rule-lt); }
 .home-footer a { color:var(--ink-lt); text-decoration:underline; }
 .home-footer a:hover { color:var(--accent); }
@@ -376,6 +372,7 @@ body.homepage { display:flex; flex-direction:column; align-items:center; }
   gap:1.3rem; margin-bottom:2.8rem; flex-wrap:wrap;
 }
 .cv-download-wrap p { font-size:.86rem; color:var(--ink-mid); margin:0; }
+.cv-updated { font-size:.7rem; font-weight:600; color:var(--ink-lt); letter-spacing:.02em; }
 .timeline-track { position:relative; padding-left:1.5rem; }
 .timeline-track::before { content:''; position:absolute; left:5px; top:10px; bottom:10px; width:1px; background:var(--rule-lt); }
 .tl-item { position:relative; padding:0 0 1.7rem 1.3rem; }
@@ -387,25 +384,6 @@ body.homepage { display:flex; flex-direction:column; align-items:center; }
 .skill-block { background:var(--bg-2); border:1px solid var(--rule-lt); border-radius:var(--r-sm); padding:.9rem 1.1rem; }
 .skill-label { display:block; font-size:.56rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:.3rem; }
 .skill-block p { font-size:.84rem; color:var(--ink-mid); margin:0; }
-
-/* ── MISC ─────────────────────────────────────────────────────────── */
-.misc-section { margin-bottom:3.2rem; }
-.book-list { display:flex; flex-direction:column; gap:.75rem; }
-.book-item { display:grid; grid-template-columns:40px 1fr; gap:.9rem; padding:1.1rem; background:var(--bg); border:1px solid var(--rule-lt); border-radius:var(--r-lg); align-items:start; }
-.book-spine { width:40px; height:60px; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:.44rem; font-weight:700; color:#fff; writing-mode:vertical-lr; text-orientation:mixed; transform:rotate(180deg); }
-.book-title { font-size:.96rem; font-weight:700; letter-spacing:-.015em; margin-bottom:.08rem; }
-.book-author { font-size:.76rem; color:var(--ink-lt); margin-bottom:.28rem; font-style:italic; }
-.book-note { font-size:.82rem; color:var(--ink-mid); line-height:1.6; margin:0; }
-.project-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:1rem; }
-.project-card { background:var(--bg); border:1px solid var(--rule-lt); border-radius:var(--r-lg); padding:1.25rem; transition:box-shadow .2s, transform .18s; }
-.project-card:hover { box-shadow:var(--shad-md); transform:translateY(-1px); }
-.project-name { font-size:1rem; font-weight:700; letter-spacing:-.018em; margin-bottom:.35rem; }
-.project-desc { font-size:.82rem; color:var(--ink-mid); line-height:1.6; }
-.project-tag { display:inline-block; margin-top:.65rem; font-size:.55rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); background:var(--accent-bg); padding:.1rem .36rem; border-radius:5px; }
-.thought-list { display:flex; flex-direction:column; gap:1.1rem; }
-.thought-item { padding:1.05rem 1.25rem; border-left:2px solid var(--accent); background:var(--accent-bg); border-radius:0 var(--r-sm) var(--r-sm) 0; }
-.thought-date { font-size:.6rem; font-weight:700; color:var(--ink-lt); margin-bottom:.35rem; letter-spacing:.04em; }
-.thought-text { font-size:.9rem; color:var(--ink-mid); line-height:1.68; margin:0; }
 
 /* ── FILES ──────────────────────────────────────────────────────── */
 .files-intro { font-size:.9rem; color:var(--ink-mid); margin-bottom:2.2rem; line-height:1.68; }
@@ -429,17 +407,6 @@ body.homepage { display:flex; flex-direction:column; align-items:center; }
 .site-footer { max-width:860px; margin:0 auto; padding:1.6rem 3rem; font-size:.63rem; color:var(--ink-lt); border-top:1px solid var(--rule-lt); }
 .site-footer a { color:var(--ink-lt); text-decoration:underline; }
 .site-footer a:hover { color:var(--accent); }
-
-/* ── GAMES ──────────────────────────────────────────────────── */
-.games-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
-@media(max-width:768px){ .games-grid{ grid-template-columns:1fr; } }
-.game-card { background:var(--bg); border:1px solid var(--rule-lt); border-radius:var(--r-lg); padding:1.1rem; display:flex; flex-direction:column; gap:.55rem; }
-.game-title-txt { font-size:1.65rem; font-weight:800; letter-spacing:-.03em; color:var(--ink); line-height:1.08; margin:0; }
-.game-header { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; padding-bottom:.48rem; border-bottom:1px solid var(--rule-lt); }
-.game-stats { font-size:.65rem; color:var(--ink-lt); white-space:nowrap; flex:1; }
-.game-hint { font-size:.65rem; color:var(--ink-lt); margin:0; line-height:1.5; }
-.game-msg { font-size:.72rem; font-weight:700; color:var(--accent); min-height:1.1em; margin:0; }
-.gm-btn { padding:.22rem .56rem !important; font-size:.57rem !important; border-radius:16px !important; }
 
 /* ── MATHJAX / SCROLLBAR ─────────────────────────────────────── */
 mjx-container[display="true"] { overflow-x:auto; max-width:100%; padding:.5rem 0; }
@@ -477,9 +444,14 @@ mjx-container[display="true"] { overflow-x:auto; max-width:100%; padding:.5rem 0
   .home-cards { grid-template-columns:1fr; }
   .home-card-s2,.home-card-s3,.home-card-s4 { grid-column:span 1; }
   .home-name { font-size:3rem; }
-  .teaching-grid,.project-list { grid-template-columns:1fr; }
+  .teaching-grid { grid-template-columns:1fr; }
   .page-content { padding:1.8rem 1.1rem 2.5rem; }
   .home-photo-wrap { width:130px; height:130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
 @media print {

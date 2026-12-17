@@ -20,8 +20,6 @@ Live at: **[pignatelliluca.github.io](https://pignatelliluca.github.io)**
    - [Teaching](#teaching-teachinghtml)
    - [Curriculum Vitae](#curriculum-vitae-cvhtml)
    - [Other Mathematics](#other-mathematics-otherhtml)
-   - [Miscellany](#miscellany-mischtml)
-   - [Games](#games-gameshtml)
    - [Files](#files-fileshtml)
 6. [Adding Downloadable Files](#adding-downloadable-files)
 7. [Navigation & Shared Components](#navigation--shared-components)
@@ -45,15 +43,16 @@ your-repo/
 ├── teaching.html         ← TA roles and community service
 ├── cv.html               ← Full curriculum vitae timeline
 ├── other.html            ← Theses and master's projects
-├── misc.html             ← Books, side projects, thoughts
-├── games.html            ← 2048, Snake, Minesweeper, Game of Life
 ├── files.html            ← Central file repository (PDFs)
+├── 404.html              ← Custom "page not found" (served by GitHub Pages)
 │
 ├── styles.css            ← All styling (Apple design system, white only)
 ├── nav.js                ← Sidebar, mobile header, phase background, PDF preview
 │
 ├── assets/
-│   └── photo.png         ← Profile photo (PNG with transparency supported)
+│   ├── photo.png         ← Profile photo, original (fallback + social preview image)
+│   ├── photo.webp        ← 480×480 WebP version actually shown on the site (~24KB)
+│   └── favicon.svg       ← Tab icon
 │
 ├── fonts/
 │   ├── *.otf             ← Original Apple font files (not served to browser)
@@ -95,6 +94,12 @@ Or with Node.js: `npx serve .`
 ## Adding Your Photo
 
 Save your photo as `assets/photo.png`. PNG with a transparent background works well — the sidebar and mobile header will show it against the white background cleanly. Square crop recommended, minimum 400×400px.
+
+The site displays a small WebP copy (`assets/photo.webp`) and falls back to the PNG. After replacing the photo, regenerate it:
+
+```bash
+cwebp -q 82 -resize 480 480 -alpha_q 90 assets/photo.png -o assets/photo.webp
+```
 
 The photo appears in three places automatically: the homepage hero (160px circle), the sidebar full-width editorial crop (square with rounded corners), and the mobile header (30px rounded square).
 
@@ -146,11 +151,12 @@ Floating top nav bar + large hero (photo, name, affiliation, social links) + 6-c
 
 **To update social links:** Find the `.home-social` div.
 
-**Bento grid layout:** 4 rows, always filling all 6 columns:
-- Row 1: About (span 4) + Publications featured (span 2)
+**Bento grid layout:** 3 rows, always filling all 6 columns:
+- Row 1: About (span 4) + latest publication (span 2)
 - Row 2: Talks (span 2) + Teaching (span 2) + CV stat (span 2)
-- Row 3: Other Mathematics (span 3) + Miscellany (span 3)
-- Row 4: Games (span 4) + Files (span 2)
+- Row 3: Other Mathematics (span 3) + Files (span 3)
+
+When you add a paper or a talk, also update the featured-publication card and the talk count in `index.html`.
 
 **Directional hover glow:** Cards have a radial gradient that tracks the cursor position via CSS custom properties `--mx` and `--my`, set by `nav.js`.
 
@@ -170,9 +176,9 @@ Bio, central research problem, research interests list, theorem box, affiliation
 
 ### Publications (`publications.html`)
 
-Filterable list (All / Preprint / In Progress).
+Reverse-chronological list of papers.
 
-**To add a paper:** Copy an `<li class="pub-item" data-type="preprint">` block. Fill `.pub-year`, `.pub-badge`, `.pub-title`, `.pub-authors`, `.pub-venue`, `.pub-abstract`, `.pub-links`.
+**To add a paper:** Copy an `<li class="pub-item">` block. Fill `.pub-year`, `.pub-badge`, `.pub-title`, `.pub-authors`, `.pub-venue`, `.pub-abstract`, `.pub-links`.
 
 **Badge classes:** `arxiv` (gold), `ongoing` (blue), `review` (green).
 
@@ -213,34 +219,6 @@ Timelines for positions, education, research visits, conferences. Skills and ref
 Theses and MSc course projects from Politecnico di Torino.
 
 **To add an entry:** Copy a `.pub-item` block. Thesis entries have two button pairs (thesis + slides); project entries have one or two.
-
----
-
-### Miscellany (`misc.html`)
-
-Three sections: Recently Read, Side Projects, Thoughts.
-
-**To add a book:** Copy `.book-item`. Set `.book-spine` background colour inline.
-
-**To add a project:** Copy `.project-card`.
-
-**To add a thought:** Copy `.thought-item`. Supports inline LaTeX.
-
----
-
-### Games (`games.html`)
-
-Four browser games in a 2×2 grid (single column on mobile). High scores saved in `localStorage`.
-
-**2048** — Arrow keys (hover card first on desktop) or swipe. High score key: `lp-hs-2048`.
-
-**Snake** — Arrow keys / WASD or swipe. Speed increases with score. High score key: `lp-hs-snake`.
-
-**Minesweeper** — 9×9, 10 mines. First click always safe. Left-click reveals; right-click or toggle button flags. Best time key: `lp-hs-ms`.
-
-**Conway's Game of Life** — 60×60 toroidal grid. Click/drag to draw. ▶/⏸ to run/pause.
-
-**To modify a game:** Edit the relevant IIFE block in `games.html`'s `<script>` section.
 
 ---
 
@@ -304,8 +282,6 @@ var NAV = [
   { href: 'teaching.html',     label: 'Teaching'         },
   { href: 'cv.html',           label: 'Curriculum Vitae'  },
   { href: 'other.html',        label: 'Other Mathematics' },
-  { href: 'misc.html',         label: 'Miscellany'        },
-  { href: 'games.html',        label: 'Games'             },
   { href: 'files.html',        label: 'Files'             },
 ];
 ```
@@ -374,19 +350,19 @@ The site has a subtle phase-separation pattern as a background, with a gentle sc
 1. A seeded deterministic PRNG (xorshift32) to place 28 Voronoi seed points
 2. Each pixel assigned to the nearest seed (standard Voronoi)
 3. Even-indexed cells coloured warm cream (`rgb(242,239,232)`), odd cells cool blue-white (`rgb(237,239,246)`)
-4. The resulting 120×120 canvas is converted to a data URL and applied as a CSS `background-image` on a fixed `#phase-bg` div
-5. A `filter: blur(22px)` smooths the Voronoi boundaries, approximating Allen-Cahn equilibrium phase domains
+4. The 120×120 canvas is blurred once on a second canvas (`ctx.filter = 'blur(2px)'`), which smooths the Voronoi boundaries into something like Allen-Cahn equilibrium phase domains
+5. The result is converted to a data URL and applied as a CSS `background-image` on a fixed `#phase-bg` div. Browsers without canvas filters get a CSS `filter: blur(22px)` instead (class `.css-blur`)
 6. Scroll parallax: `translateY(scrollY * 0.04)` via a passive RAF-throttled scroll listener
 
 The pattern is computed once at page load (~1ms), produces no ongoing CPU usage, and is fully deterministic — the same pattern appears on every page.
 
-**To adjust the pattern:** Edit the `initPhaseBg` function in `nav.js`. Key parameters: number of seeds (28), canvas size (120×120), blur amount (22px in CSS), parallax factor (0.04), and the two phase colours.
+**To adjust the pattern:** Edit the `initPhaseBg` function in `nav.js`. Key parameters: number of seeds (28), canvas size (120×120), blur amount (2px on the canvas, 22px in the CSS fallback), parallax factor (0.04), and the two phase colours.
 
 ---
 
 ## Math Rendering
 
-LaTeX rendered by [MathJax 3](https://www.mathjax.org) via jsDelivr CDN. Add to any page that needs it:
+LaTeX rendered by [MathJax 3](https://www.mathjax.org) via jsDelivr CDN. It is only loaded on pages that contain math (About, Publications, Talks), since it is by far the heaviest asset. Add to any page that needs it:
 
 ```html
 <script>
@@ -400,7 +376,7 @@ LaTeX rendered by [MathJax 3](https://www.mathjax.org) via jsDelivr CDN. Add to 
 
 Inline: `\( \varepsilon \to 0 \)` — Display: `\[ \mathcal{F}_\varepsilon[u] = \ldots \]`
 
-MathJax is loaded on all pages (required for the sidebar watermark `Γ-lim F_ε`).
+The sidebar watermark `Γ-lim F_ε` is plain HTML, so pages without math do not need MathJax.
 
 ---
 
@@ -426,17 +402,15 @@ MathJax is loaded on all pages (required for the sidebar watermark `Γ-lim F_ε`
 | Add a new course | `teaching.html` |
 | Add a timeline entry (CV) | `cv.html` |
 | Add a thesis or MSc project | `other.html` |
-| Add a book, project, or thought | `misc.html` |
 | Upload a PDF and link it | Drop in `files/`, add row to `files.html`, add buttons on relevant page |
 | Add a page to the nav | `nav.js` → `NAV` array |
 | Change the accent colour | `styles.css` → `--accent` and `--accent-bg` in `:root` |
 | Add a new page | Copy any sub-page HTML, add to `NAV` array in `nav.js` |
 | Add LaTeX to a page | Add MathJax `<script>` tags to `<head>` |
 | Update profile photo | Replace `assets/photo.png` |
-| Modify a game | Edit the relevant IIFE in `games.html` `<script>` |
 | Regenerate web fonts | Run `pyftsubset` script (see [Fonts](#fonts) section) |
 | Adjust phase background | Edit `initPhaseBg()` in `nav.js` |
 
 ---
 
-*Last updated: March 2026*
+*Last updated: December 2026*

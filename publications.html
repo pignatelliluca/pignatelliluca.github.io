@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications — Luca Pignatelli</title>
+  <meta name="description" content="Publications and preprints of Luca Pignatelli on phase separation, Γ-convergence and homogenisation." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
   <link rel="stylesheet" href="styles.css" />
@@ -16,34 +19,58 @@
 <div class="page-content">
 
   <div class="page-label">02</div>
-  <h2 class="page-title">Publications</h2>
-
-  <div class="pub-filters">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="preprint">Preprint</button>
-    <button class="filter-btn" data-filter="ongoing">In Progress</button>
-  </div>
+  <h1 class="page-title">Publications</h1>
 
   <ol class="pub-list" reversed>
 
     <!-- ── 1 · arXiv preprint ── -->
-    <li class="pub-item" data-type="preprint">
+    <li class="pub-item">
+      <div class="pub-meta">
+        <span class="pub-year">2026</span>
+        <span class="pub-badge arxiv">arXiv</span>
+        <span class="pub-badge review">Under Review — Calc. Var. PDE</span>
+      </div>
+      <p class="pub-title">Sharp interface limit of the Allen–Cahn equation with small periodic heterogeneities</p>
+      <p class="pub-authors">R. Cristoferi, L. Ganedi, <strong>L. Pignatelli</strong></p>
+      <p class="pub-venue">Submitted to <em>Calculus of Variations and Partial Differential Equations</em> &middot; arXiv:2612.26630</p>
+      <p class="pub-abstract">
+        We study the sharp interface limit of the Allen–Cahn equation in a heterogeneous medium with a periodic microstructure,
+        where the double-well potential is modulated by a function oscillating on a scale \(\delta\).
+        We work in the supercritical regime, in which \(\delta\) is much smaller than the width \(\varepsilon\) of the transition layers.
+        After proving compactness of solutions, we show that for \(\delta \ll \varepsilon^{3/2}\) the limit evolution is the mean curvature flow
+        of the homogenized energy: homogenizing first and then passing to the sharp interface limit yields the same dynamics.
+        The proof combines an asymptotic equipartition of energy for the homogenized potential with a periodic corrector argument,
+        which shows that the oscillating part of the first variation vanishes in this regime.
+        We also derive the Gibbs–Thomson relation for mass-constrained minimizers of the heterogeneous energy.
+      </p>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2612.26630" target="_blank" rel="noopener" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:13px;height:13px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          arXiv ↗
+        </a>
+        <a href="https://arxiv.org/pdf/2612.26630" target="_blank" rel="noopener" class="btn btn-pdf">
+          <svg viewBox="0 0 24 24"><path d="M12 16l-4-4h3V4h2v8h3l-4 4zm-7 2h14v2H5v-2z"/></svg>
+          PDF
+        </a>
+      </div>
+    </li>
+
+    <!-- ── 2 · arXiv preprint ── -->
+    <li class="pub-item">
       <div class="pub-meta">
         <span class="pub-year">2026</span>
         <span class="pub-badge arxiv">arXiv</span>
         <span class="pub-badge review">Under Review — IFB</span>
       </div>
-      <p class="pub-title">
-        Low regularity potentials in heterogeneous Cahn-Hilliard functionals
-      </p>
+      <p class="pub-title">Low regularity potentials in heterogeneous Cahn–Hilliard functionals</p>
       <p class="pub-authors">R. Cristoferi, J. Deutsch, <strong>L. Pignatelli</strong></p>
-      <p class="pub-venue"><em>arXiv:2603.25369</em></p>
+      <p class="pub-venue">Submitted to <em>Interfaces and Free Boundaries</em> &middot; arXiv:2603.25369</p>
       <p class="pub-abstract">
-        In this paper, we study the prototypical model of liquid-liquid phase separation, the Cahn-Hilliard functional, in a highly irregular setting. 
-        Specifically, we analyze potentials with low regularity vanishing on space-dependent wells. 
-        Under remarkably weak hypotheses, we establish a robust compactness result. 
-        Strengthening the regularity of the wells and of the growth of the potential close to the wells only slightly, we completely characterize the asymptotic behavior 
-        of the associated family of functionals through a \(\Gamma\)-convergence analysis. As a notable technical result, we prove the existence of geodesics for a degenerate metric 
+        In this paper, we study the prototypical model of liquid-liquid phase separation, the Cahn-Hilliard functional, in a highly irregular setting.
+        Specifically, we analyze potentials with low regularity vanishing on space-dependent wells.
+        Under remarkably weak hypotheses, we establish a robust compactness result.
+        Strengthening the regularity of the wells and of the growth of the potential close to the wells only slightly, we completely characterize the asymptotic behavior
+        of the associated family of functionals through a \(\Gamma\)-convergence analysis. As a notable technical result, we prove the existence of geodesics for a degenerate metric
         and establish a uniform bound on their Euclidean length.
       </p>
       <div class="pub-links">
@@ -51,115 +78,54 @@
           <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:13px;height:13px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           arXiv ↗
         </a>
-        <a href="https://arxiv.org/pdf/2603.25369" class="btn btn-pdf" download>
+        <a href="https://arxiv.org/pdf/2603.25369" target="_blank" rel="noopener" class="btn btn-pdf">
           <svg viewBox="0 0 24 24"><path d="M12 16l-4-4h3V4h2v8h3l-4 4zm-7 2h14v2H5v-2z"/></svg>
-          Download PDF
+          PDF
         </a>
       </div>
     </li>
 
-    <!-- ── 2 · arXiv preprint ── -->
-    <li class="pub-item" data-type="preprint">
+    <!-- ── 3 · arXiv preprint ── -->
+    <li class="pub-item">
       <div class="pub-meta">
         <span class="pub-year">2025</span>
         <span class="pub-badge arxiv">arXiv</span>
-        <span class="pub-badge review">Under Review — ESAIM</span>
+        <span class="pub-badge review">Under Review — Adv. Calc. Var.</span>
       </div>
-      <p class="pub-title">
-        Phase separation in multiply periodic materials with fine microstructures
-      </p>
+      <p class="pub-title">Phase separation in multiply periodic materials with fine microstructures</p>
       <p class="pub-authors">R. Cristoferi, <strong>L. Pignatelli</strong></p>
-      <p class="pub-venue"><em>arXiv:2506.14462</em></p>
+      <p class="pub-venue">Submitted to <em>Advances in Calculus of Variations</em> &middot; arXiv:2506.14462</p>
       <p class="pub-abstract">
-        We study a Cahn-Hilliard model for phase separation in composite materials with multiple periodic microstructures. 
-        These are modeled by considering a highly oscillating potential. 
-        The focus of this paper is in the case where the scales of the microstructures are smaller than that of phase separation. 
-        We provide a compactness result and prove that the \(\Gamma\)-limit of the energy is a multiple of the perimeter. 
-        In particular, using the recently introduced unfolding operator for multiple scales, we show that the taking the limit of all of the scales together 
-        is equivalent to taking one limit at the time, starting from the smaller scale and keeping the larger fixed.
+        We study a Cahn-Hilliard model for phase separation in composite materials with multiple periodic microstructures.
+        These are modeled by considering a highly oscillating potential.
+        The focus of this paper is in the case where the scales of the microstructures are smaller than that of phase separation.
+        We provide a compactness result and prove that the \(\Gamma\)-limit of the energy is a multiple of the perimeter.
+        In particular, using the recently introduced unfolding operator for multiple scales, we show that taking the limit of all of the scales together
+        is equivalent to taking one limit at a time, starting from the smaller scale and keeping the larger fixed.
       </p>
       <div class="pub-links">
         <a href="https://arxiv.org/abs/2506.14462" target="_blank" rel="noopener" class="btn btn-outline">
           <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:13px;height:13px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           arXiv ↗
         </a>
-        <a href="https://arxiv.org/pdf/2506.14462" class="btn btn-pdf" download>
+        <a href="https://arxiv.org/pdf/2506.14462" target="_blank" rel="noopener" class="btn btn-pdf">
           <svg viewBox="0 0 24 24"><path d="M12 16l-4-4h3V4h2v8h3l-4 4zm-7 2h14v2H5v-2z"/></svg>
-          Download PDF
+          PDF
         </a>
       </div>
-    </li>
-
-    <!-- ── 3 · ongoing ── -->
-    <li class="pub-item" data-type="ongoing">
-      <div class="pub-meta">
-        <span class="pub-year">2026</span>
-        <span class="pub-badge ongoing">In Progress</span>
-      </div>
-      <p class="pub-title">
-        Phase separation in multiply periodic materials with fine microstructures: a second regime
-      </p>
-      <p class="pub-authors"><strong>L. Pignatelli</strong></p>
-      <p class="pub-abstract">
-        Continuation of the first paper addressing the asymptotic regime when \( \eta \ll \varepsilon \ll \delta\). In this case, the \(\Gamma\)-limit 
-        is an anisotropic perimeter, with anisotropy given by an expanding cell formula, whose potential is given by the homogenization in the smallest scale.
-      </p>
-    </li>
-
-    <!-- ── 4 · ongoing ── -->
-    <li class="pub-item" data-type="ongoing">
-      <div class="pub-meta">
-        <span class="pub-year">2026</span>
-        <span class="pub-badge ongoing">In Progress</span>
-      </div>
-      <p class="pub-title">Sharp interface dynamics in heterogeneous domains</p>
-      <p class="pub-authors">R. Cristoferi, L. Ganedi, <strong>L. Pignatelli</strong></p>
-      <p class="pub-abstract">
-        We study the convergence from the diffuse-interface gradient flow (Allen–Cahn)
-        to the sharp-interface mean curvature flow in heterogeneous periodic media.
-        In collaboration with Likhit Ganedi (University of Utah).
-      </p>
-    </li>
-
-    <!-- ── 5 · ongoing ── -->
-    <li class="pub-item" data-type="ongoing">
-      <div class="pub-meta">
-        <span class="pub-year">2026</span>
-        <span class="pub-badge ongoing">In Progress</span>
-      </div>
-      <p class="pub-title">Convergence of critical regime to sub- and super-critical regimes</p>
-      <p class="pub-authors">R. Cristoferi, <strong>L. Pignatelli</strong></p>
-      <p class="pub-abstract">
-        In the study of liquid-liquid phase separation in periodic domain, three regimes pop up. 
-        One of these, the critical regime, is when the separation scale and periodicity scale vanish at the same rate. 
-        The goal of this paper is to study the convergence of the functional obtained by the $\Gamma$-limit in the critical case 
-        when $\varepsilon = L \delta$, in the cases when $L \to 0$ and $L \to \infty$, and prove that with these limits we obtain 
-        the functionals for the supercritical and the subcritical case respectively. 
-      </p>
     </li>
 
   </ol>
 
 </div>
 <footer class="site-footer">
-  <p>&copy; <span id="yr"></span> Luca Pignatelli &mdash; Radboud University Nijmegen</p>
+  <p>&copy; <span id="yr">2026</span> Luca Pignatelli &mdash; Radboud University Nijmegen</p>
 </footer>
 </main>
 
 <script src="nav.js"></script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
-  // Filter
-  document.querySelectorAll('.filter-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      var f = btn.dataset.filter;
-      document.querySelectorAll('.pub-item').forEach(function(item){
-        item.style.display = (f==='all' || item.dataset.type===f) ? '' : 'none';
-      });
-    });
-  });
 </script>
 </body>
 </html>

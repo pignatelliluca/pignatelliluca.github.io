@@ -1,6 +1,7 @@
 /*!
  * nav.js — Navigation, phase background, PDF preview
  * Apple-inspired redesign. No dark mode. Pure white.
+ * No dependencies: pages only load MathJax themselves when they contain math.
  */
 
 (function () {
@@ -46,11 +47,27 @@
     }
     ctx.putImageData(img, 0, 0);
 
-    /* Background div with CSS blur to smooth Voronoi edges */
+    /* Smooth the Voronoi edges. Blurring once on the small canvas is much
+       cheaper than a live CSS filter on a full-screen fixed layer; browsers
+       without canvas filters fall back to the CSS blur (class .css-blur). */
+    var out = canvas, cssBlur = true;
+    var blurred = document.createElement('canvas');
+    blurred.width = blurred.height = S;
+    var bctx = blurred.getContext('2d');
+    if (typeof bctx.filter === 'string') {
+      bctx.filter = 'blur(2px)';
+      bctx.drawImage(canvas, 0, 0);
+      out = blurred; cssBlur = false;
+    }
+
     var bg = document.createElement('div');
     bg.id = 'phase-bg';
-    bg.style.backgroundImage = 'url(' + canvas.toDataURL() + ')';
+    if (cssBlur) bg.className = 'css-blur';
+    bg.style.backgroundImage = 'url(' + out.toDataURL() + ')';
     document.body.insertBefore(bg, document.body.firstChild);
+
+    /* Respect reduced-motion preferences: no parallax */
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     /* Scroll parallax — RAF-throttled */
     var ticking = false;
@@ -106,8 +123,6 @@
     { href: 'teaching.html',     label: 'Teaching'         },
     { href: 'cv.html',           label: 'Curriculum Vitae'  },
     { href: 'other.html',        label: 'Other Mathematics' },
-    { href: 'misc.html',         label: 'Miscellany'        },
-    { href: 'games.html',        label: 'Games'             },
     { href: 'files.html',        label: 'Files'             },
   ];
 
@@ -115,6 +130,10 @@
     var file = window.location.pathname.split('/').pop();
     return file || 'index.html';
   }
+
+  /* Profile photo: small WebP, PNG fallback */
+  var PHOTO = 'assets/photo.webp';
+  var PHOTO_FALLBACK = ' onerror="this.onerror=null;this.src=\'assets/photo.png\'"';
 
   /* ──────────────────────────────────────────────────────────
      SIDEBAR — Apple documentation style
@@ -128,8 +147,7 @@
     return (
       '<a href="index.html" class="sidebar-photo-link">' +
         '<div class="sidebar-photo-wrap">' +
-          '<img src="assets/photo.png" alt="Luca Pignatelli"' +
-          ' onerror="this.src=\'https://placehold.co/240x240/f5f5f7/1d1d1f?text=LP\'" />' +
+          '<img src="' + PHOTO + '" alt="Luca Pignatelli" width="240" height="240"' + PHOTO_FALLBACK + ' />' +
         '</div>' +
       '</a>' +
 
@@ -146,7 +164,7 @@
       '<div class="sidebar-contact">' +
         '<a href="mailto:luca.pignatelli@ru.nl" class="contact-link">luca.pignatelli@ru.nl</a>' +
         '<div class="social-links">' +
-          '<a href="https://arxiv.org/search/?searchtype=author&query=Pignatelli%2C+Luca"' +
+          '<a href="https://arxiv.org/search/?searchtype=author&amp;query=Pignatelli%2C+Luca"' +
           ' target="_blank" rel="noopener" class="social-btn">arXiv</a>' +
           '<a href="https://www.ru.nl/en/people/pignatelli-l"' +
           ' target="_blank" rel="noopener" class="social-btn">Radboud</a>' +
@@ -156,7 +174,7 @@
       '</div>' +
 
       '<div class="sidebar-watermark" aria-hidden="true">' +
-      '\\(\\Gamma\\text{-}\\lim_{\\varepsilon\\to 0}\\mathcal{F}_\\varepsilon\\)' +
+        '\u0393-lim<sub>\u03b5\u21920</sub>\u2009<i>F</i><sub>\u03b5</sub>' +
       '</div>'
     );
   }
@@ -166,12 +184,11 @@
   ────────────────────────────────────────────────────────── */
   function buildMobileHeader() {
     return (
-      '<button class="hamburger" id="navToggle" aria-label="Open navigation">' +
+      '<button class="hamburger" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">' +
         '<span></span><span></span><span></span>' +
       '</button>' +
       '<a href="index.html" class="mob-identity">' +
-        '<img src="assets/photo.png" alt="Luca Pignatelli" class="mob-photo"' +
-        ' onerror="this.src=\'https://placehold.co/40x40/f5f5f7/1d1d1f?text=LP\'" />' +
+        '<img src="' + PHOTO + '" alt="" class="mob-photo" width="30" height="30"' + PHOTO_FALLBACK + ' />' +
         '<div class="mob-id-text">' +
           '<span class="mob-name">Luca Pignatelli</span>' +
           '<span class="mob-pos">PhD Candidate · Calc. of Variations</span>' +
@@ -187,16 +204,17 @@
     var navEl = document.getElementById('home-nav');
     if (!navEl) return;
 
-    var linksHTML = ['About','Publications','Talks','CV','Files'].map(function(label) {
-      var href = ({ About:'about.html', Publications:'publications.html',
-                    Talks:'talks.html', CV:'cv.html', Files:'files.html' })[label];
-      return '<a href="' + href + '" class="home-nav-link">' + label + '</a>';
+    var linksHTML = [
+      ['about.html', 'About'], ['publications.html', 'Publications'],
+      ['talks.html', 'Talks'], ['teaching.html', 'Teaching'],
+      ['cv.html', 'CV'], ['files.html', 'Files']
+    ].map(function (l) {
+      return '<a href="' + l[0] + '" class="home-nav-link">' + l[1] + '</a>';
     }).join('');
 
     navEl.innerHTML =
       '<a href="index.html" class="home-nav-id">' +
-        '<img src="assets/photo.png" alt="" class="home-nav-photo"' +
-        ' onerror="this.src=\'https://placehold.co/28x28/f5f5f7/1d1d1f?text=LP\'" />' +
+        '<img src="' + PHOTO + '" alt="" class="home-nav-photo" width="28" height="28"' + PHOTO_FALLBACK + ' />' +
         'Luca Pignatelli' +
       '</a>' +
       '<div class="home-nav-links">' + linksHTML + '</div>';
@@ -215,35 +233,30 @@
     buildHomeNav();
 
     /* Unified click handler */
-    document.addEventListener('click', function (e) {
+    function setMenu(open) {
       var sidebar = document.getElementById('sidebar');
       var toggle  = document.getElementById('navToggle');
-
+      if (sidebar) sidebar.classList.toggle('open', open);
+      if (toggle) {
+        toggle.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var sidebar = document.getElementById('sidebar');
       if (e.target.closest('#navToggle')) {
-        if (sidebar) sidebar.classList.toggle('open');
-        if (toggle)  toggle.classList.toggle('open');
+        setMenu(!(sidebar && sidebar.classList.contains('open')));
         return;
       }
-      if (e.target.closest('.nav-link')) {
-        if (sidebar) sidebar.classList.remove('open');
-        if (toggle)  toggle.classList.remove('open');
-        return;
-      }
-      if (sidebar && sidebar.classList.contains('open')) {
-        if (!e.target.closest('#sidebar')) {
-          sidebar.classList.remove('open');
-          if (toggle) toggle.classList.remove('open');
-        }
-      }
+      if (e.target.closest('.nav-link')) { setMenu(false); return; }
+      if (sidebar && sidebar.classList.contains('open') && !e.target.closest('#sidebar')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenu(false);
     });
 
     initPdfPreview();
     initDirectionalHover();
-
-    /* MathJax retypeset for sidebar watermark */
-    if (window.MathJax && window.MathJax.typesetPromise && sidebarEl) {
-      MathJax.typesetPromise([sidebarEl]).catch(function () {});
-    }
   }
 
   if (document.readyState === 'loading') {

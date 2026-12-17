@@ -5,24 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Luca Pignatelli &mdash; Mathematics</title>
   <meta name="description" content="Personal academic website of Luca Pignatelli, PhD candidate in Calculus of Variations at Radboud University Nijmegen." />
-  <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Luca Pignatelli — Mathematics" />
+  <meta property="og:description" content="PhD candidate in Calculus of Variations at Radboud University Nijmegen: phase separation, Γ-convergence, homogenisation." />
+  <meta property="og:url" content="https://pignatelliluca.github.io/" />
+  <meta property="og:image" content="https://pignatelliluca.github.io/assets/photo.png" />
+  <link rel="canonical" href="https://pignatelliluca.github.io/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/photo.webp" as="image" type="image/webp" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body class="homepage">
 
   <!-- Floating nav (filled by nav.js) -->
-  <nav class="home-nav" id="home-nav"></nav>
+  <nav class="home-nav" id="home-nav" aria-label="Main navigation"></nav>
 
   <!-- ── HERO ──────────────────────────────────────────────── -->
-  <section class="home-hero">
+  <header class="home-hero">
     <div class="home-photo-wrap">
       <img
-        src="assets/photo.png"
+        src="assets/photo.webp"
         alt="Luca Pignatelli"
         class="home-photo"
-        onerror="this.src='https://placehold.co/400x400/f5f5f7/1d1d1f?text=LP'"
+        width="160" height="160"
+        fetchpriority="high"
+        onerror="this.onerror=null;this.src='assets/photo.png'"
       />
     </div>
     <h1 class="home-name">Luca Pignatelli</h1>
@@ -30,28 +38,28 @@
     <p class="home-affil">Radboud University &middot; Nijmegen, Netherlands</p>
     <div class="home-social">
       <a href="mailto:luca.pignatelli@ru.nl" class="social-btn">Email</a>
-      <a href="https://arxiv.org/search/?searchtype=author&query=Pignatelli%2C+Luca" target="_blank" rel="noopener" class="social-btn">arXiv</a>
+      <a href="https://arxiv.org/search/?searchtype=author&amp;query=Pignatelli%2C+Luca" target="_blank" rel="noopener" class="social-btn">arXiv</a>
       <a href="https://www.ru.nl/en/people/pignatelli-l" target="_blank" rel="noopener" class="social-btn">Radboud</a>
       <a href="https://scholar.google.com" target="_blank" rel="noopener" class="social-btn">Scholar</a>
     </div>
     <div class="home-divider"></div>
-  </section>
+  </header>
 
   <!-- ── BENTO GRID ─────────────────────────────────────────── -->
-  <div class="home-cards">
+  <main class="home-cards">
 
-    <!-- Row 1: About (wide) + Publications (narrow) -->
+    <!-- Row 1: About (wide) + latest publication (narrow) -->
     <a href="about.html" class="home-card home-card-s4">
       <div class="card-label">About</div>
       <p class="card-title">Research &amp; Background</p>
-      <p class="card-desc">Phase separation &middot; &Gamma;-convergence &middot; Homogenisation &middot; Cahn&ndash;Hilliard-type energies in heterogeneous media &middot; Measure Theory &middot; Gradient Flows.</p>
+      <p class="card-desc">Phase separation &middot; &Gamma;-convergence &middot; Homogenisation &middot; Cahn&ndash;Hilliard-type energies in heterogeneous media &middot; Sharp-interface limits &middot; Mean curvature flow.</p>
       <span class="card-arrow">Read more &rarr;</span>
     </a>
 
     <a href="publications.html" class="home-card home-card-s2">
-      <div class="card-pub-tag">Preprint &middot; 2026</div>
-      <p class="card-pub-title">Low regularity potentials in heterogeneous Cahn-Hilliard functionals</p>
-      <p class="card-pub-authors">R. Cristoferi, J. Deutsch, L. Pignatelli &mdash; arXiv:2603.25369</p>
+      <div class="card-pub-tag">New preprint &middot; Dec 2026</div>
+      <p class="card-pub-title">Sharp interface limit of the Allen&ndash;Cahn equation with small periodic heterogeneities</p>
+      <p class="card-pub-authors">R. Cristoferi, L. Ganedi, L. Pignatelli &mdash; arXiv:2612.26630</p>
       <span class="card-arrow" style="margin-top:auto">All publications &rarr;</span>
     </a>
 
@@ -59,14 +67,14 @@
     <a href="talks.html" class="home-card home-card-s2">
       <div class="card-label">Talks</div>
       <p class="card-title">Seminars &amp; Posters</p>
-      <p class="card-desc">6 talks &middot; 2 posters &middot; Wien 2026 upcoming</p>
+      <p class="card-desc">8 talks &middot; 3 posters &middot; latest: CalcVarNL, Roermond 2026</p>
       <span class="card-arrow">See talks &rarr;</span>
     </a>
 
     <a href="teaching.html" class="home-card home-card-s2">
       <div class="card-label">Teaching</div>
       <p class="card-title">6 TA Roles</p>
-      <p class="card-desc">CalcVarNL organiser &middot; YSC head &middot; Modelling Camps</p>
+      <p class="card-desc">Analysis &middot; Numerical Methods &middot; Calculus of Variations &middot; Service &amp; community</p>
       <span class="card-arrow">See courses &rarr;</span>
     </a>
 
@@ -76,7 +84,7 @@
       <span class="card-arrow" style="margin-top:auto">View CV &rarr;</span>
     </a>
 
-    <!-- Row 3: Other Math + Misc -->
+    <!-- Row 3: Other Math + Files -->
     <a href="other.html" class="home-card home-card-s3">
       <div class="card-label">Other Mathematics</div>
       <p class="card-title">Theses &amp; MSc Projects</p>
@@ -84,33 +92,17 @@
       <span class="card-arrow">Browse &rarr;</span>
     </a>
 
-    <a href="misc.html" class="home-card home-card-s3">
-      <div class="card-label">Miscellany</div>
-      <p class="card-title">Books, Thoughts &amp; Projects</p>
-      <p class="card-desc">Reading about colour, maps and fantasy &middot; numerical experiments in phase separation &middot; divulgation notes</p>
-      <span class="card-arrow">Explore &rarr;</span>
-    </a>
-
-    <!-- Row 4: Games (wide) + Files -->
-    <a href="games.html" class="home-card home-card-s4 card-games">
-      <div class="card-label">Games</div>
-      <p class="card-title">2048 &middot; Snake &middot; Minesweeper &middot; Conway&rsquo;s Life</p>
-      <p class="card-desc">For when analysis gets heavy. High scores saved locally in your browser.</p>
-      <span class="card-arrow">Play &rarr;</span>
-    </a>
-
-    <a href="files.html" class="home-card home-card-s2">
+    <a href="files.html" class="home-card home-card-s3">
       <div class="card-label">Files</div>
       <p class="card-title">PDFs &amp; Downloads</p>
-      <p class="card-desc">Slides &middot; Posters &middot; Notes &middot; Theses &middot; CV</p>
+      <p class="card-desc">Papers &middot; Slides &middot; Posters &middot; Notes &middot; Theses &middot; CV</p>
       <span class="card-arrow">Browse &rarr;</span>
     </a>
 
-  </div><!-- /.home-cards -->
+  </main><!-- /.home-cards -->
 
   <footer class="home-footer">
-    <p>&copy; <span id="yr"></span> Luca Pignatelli &mdash; Radboud University Nijmegen &mdash;
-    Rendered with <a href="https://www.mathjax.org" target="_blank" rel="noopener">MathJax</a></p>
+    <p>&copy; <span id="yr">2026</span> Luca Pignatelli &mdash; Radboud University Nijmegen</p>
   </footer>
 
   <script src="nav.js"></script>
